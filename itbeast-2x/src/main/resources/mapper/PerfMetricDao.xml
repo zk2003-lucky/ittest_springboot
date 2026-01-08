@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.itbeast.dao.PerfMetricDao">
+
+    <resultMap type="com.itbeast.entity.PerfMetric" id="BaseResultMap">
+        <result property="id" column="id" jdbcType="INTEGER"/>
+        <result property="projectId" column="project_id" jdbcType="INTEGER"/>
+        <result property="metricName" column="metric_name" jdbcType="VARCHAR"/>
+        <result property="targetValue" column="target_value" jdbcType="INTEGER"/>
+        <result property="status" column="status" jdbcType="VARCHAR"/>
+        <result property="remark" column="remark" jdbcType="VARCHAR"/>
+        <result property="isDeleted" column="is_deleted" jdbcType="VARCHAR"/>
+        <result property="creator" column="creator" jdbcType="INTEGER"/>
+        <result property="gmtCreate" column="gmt_create" jdbcType="TIMESTAMP"/>
+        <result property="updater" column="updater" jdbcType="INTEGER"/>
+        <result property="gmtModified" column="gmt_modified" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <resultMap type="PerfMetricEvaluationVO" id="MetricEvaluationListMap">
+
+        <result property="metricId" column="metric_id" jdbcType="INTEGER"/>
+        <result property="metricName" column="metric_name" jdbcType="VARCHAR"/>
+        <result property="targetValue" column="target_value" jdbcType="INTEGER"/>
+
+    </resultMap>
+    <select id="getMetricEvaluationList" resultMap="MetricEvaluationListMap">
+        SELECT
+            pm.metric_name ,
+            pm.id AS metric_id,
+            pm.target_value
+        FROM
+            perf_project pp
+                INNER JOIN
+            perf_metric pm ON pp.id = pm.project_id
+        WHERE
+            pp.dept_id = #{deptId}
+          AND pp.post_id = #{postId}
+          AND pm.status = 'ENABLE'
+          AND pm.is_deleted = 'N'
+          AND pp.is_deleted = 'N'
+    </select>
+
+</mapper>
+

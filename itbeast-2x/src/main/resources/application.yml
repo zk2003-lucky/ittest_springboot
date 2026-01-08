@@ -1,0 +1,98 @@
+spring:
+  application:
+    name: itbeast-3x
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+  data:
+    redis:
+      port: 6379
+      host: 127.0.0.1
+      # 连接超时
+      connect-timeout: PT5S
+      # 读取超时
+      timeout: PT10S
+      # lettuce连接池
+      lettuce:
+        pool:
+          # 最小空闲连接
+          min-idle: 5
+          # 最大空闲连接
+          max-idle: 10
+          # 最大连接数
+          max-active: 100
+          # 连接分配应该阻塞的最大时间
+          max-wait: 2000
+  # 数据源配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/itbeast_perf_start
+    username: root
+    password: LIUMENGYU666
+    hikari:
+      # 最大连接数默认 10
+      maximum-pool-size: 30
+      # 最小空闲连接 默认10
+      minimum-idle: 30
+      # 等待连接池连接最大时长（毫秒）
+      connection-timeout: 5000
+      # 空闲连接最大时长（毫秒）
+      idle-timeout: 0
+      # 连接生命时长（毫秒）
+      max-lifetime: 25800
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+
+jwt:
+  #    jwt加密密钥32 位
+  secret-Key: msl-boot-jwt-token-secret-a12345
+  #    jwt储存的请求头Authorization固定写法
+  token-header: Authorization
+  #   管理后台认证token的过期时间1天
+  admin-access-exp: 1
+  #   管理后台刷新token的过期时间7天
+  admin-refresh-exp: 7
+  #   前台用户认证token的过期时间1天
+  front-access-exp: 1
+  #   前台用户刷新token的过期时间3天
+  front-refresh-exp: 3
+  #   签发人
+  issuer: imhaoli.com
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  global-config:
+    db-config:
+      #仅在字段值不为空（对于字符串类型）或不为 NULL（对于其他类型）时插入该字段。
+      insert-strategy: not_empty
+      #仅在字段值不为 NULL 时更新该字段。
+      update-strategy: not_null
+      #id生成策略
+      id-type: AUTO
+  configuration:
+    #日志打印
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  #别名
+  type-aliases-package: com.itbeast.**.model.vo
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+
+it-beast:
+  private-key: MIICeAIBADANBgkqhkiG9w0BAQEFAASCAmIwggJeAgEAAoGBAMRs3WRvsdOaQ9Qt7rpIL0giKk4+NmN8lSC1OMRdtFivUSxGiQUSC+Hw4meuKLgrkzJMNpFcCG4ggXhLZiPCs7Y32F1nQbEKEbMSrbTwL6es3f085W1qPPifG+ZnjIeAIL3M84DX1chzmtitmNn71TXICAPhnCK9yojq2epPn6U/AgMBAAECgYBUokuqUO4gLKH5NGleXmfw/reXyvqIV0+yLiNtiKqCY9fn6eR0CNiR28bRwZrN8AiWbXw9mZgQS3U9rc8urV/c7BWzTXeTCd62V6yCGckSLyfz0/HSthSNMhB8S1SEFIs3b6GHKOyRkviJhKygPSQ3fNLkTxqfOCU9V5Vqqu4kkQJBAO2jQWUhDEgOLW0JqeYXKUBKkJKW8lfF1PtBOHZf1GC6/ilXOaDu5IVl58VMFDeURNhJC43qYJnI51aztUMm85sCQQDTmmFCqwTzdfwiLdPA5+tpPQlgqMCEW0uv6iR4UfcpMeR06bFjlKQTP6cCm4ckZsIJ7LAJSr/1OQJ8EEip+SktAkEAgAfeGss0X7nrtXxoYgQGgJHr1F6pEKsQdZINBpHYzYjRmJpa/R7YVhqyRXUYy10BvnmUVRB6nUBFi0vlE9nvkwJBAMhym+PNobkHcTrncopwp95fRXzdHtHCsiYIhVe9PYc2jhX6MmIEspDRYWHk9tYSyYkhP3jt6H1h7eqcelkZgFkCQQCa4fIfJnIPWBMWgGHcIIl+cjh83j6ymhjz2U2ThX1zFXCNKTqNg5uEYQQnlFZQqs6KNhug0GaTx/BQwkSMDJxw
+  exclude-urls:
+    - '/api/admin/auth/**'
+    - '/api/common/**'
+  super-account:
+    - 1
+  storage:
+    local:
+      #您本地盘符，后续上传图片都会存储在这个位置
+      storagePath: D:/storages
+      #图片地址，address+ossPath=图片完整访问路径(需要和前端的同学约定好，是后端拼接返回还是前端拿到ossPath自己拼接)
+      address: http://localhost:${server.port}${server.servlet.context-path}/image
+      mapping-path: /image/**

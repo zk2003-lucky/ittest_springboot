@@ -1,0 +1,6 @@
+<?xml version="1.0" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg class="icon"
+    width="200px" height="200.00px" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg">
+    <path
+        d="M768 192H256v64h512zM576 384H256v64h320zM448 576H256v64h192zM832 576h64V64H128v896h320v-64H192V128h640zM637.8 960H502V824.2L760.3 566 896 701.7 637.8 960zM566 896h45.3l194.3-194.3-45.3-45.3L566 850.7V896z" />
+</svg>

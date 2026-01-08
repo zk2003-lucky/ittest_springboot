@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.itbeast.dao.MetricEvaluationDao">
+
+    <resultMap type="com.itbeast.entity.MetricEvaluation" id="BaseResultMap">
+        <result property="id" column="id" jdbcType="INTEGER"/>
+        <result property="evaluationId" column="evaluation_id" jdbcType="INTEGER"/>
+        <result property="metricId" column="metric_id" jdbcType="INTEGER"/>
+        <result property="score" column="score" jdbcType="INTEGER"/>
+        <result property="gmtCreate" column="gmt_create" jdbcType="TIMESTAMP"/>
+        <result property="creator" column="creator" jdbcType="INTEGER"/>
+    </resultMap>
+
+    <resultMap type="PerfMetricEvaluationVO" id="MetricEvaluationListMap">
+
+        <result property="metricId" column="metric_id" jdbcType="INTEGER"/>
+        <result property="score" column="score" jdbcType="INTEGER"/>
+        <result property="metricName" column="metric_name" jdbcType="VARCHAR"/>
+        <result property="targetValue" column="target_value" jdbcType="INTEGER"/>
+
+    </resultMap>
+    <select id="getMetricEvaluationList" resultMap="MetricEvaluationListMap">
+        SELECT
+            pm.metric_name ,
+            pm.id AS metric_id,
+            pm.target_value ,
+            COALESCE(me.score, 0) AS score
+        FROM
+            perf_project pp
+                INNER JOIN
+            perf_metric pm ON pp.id = pm.project_id
+                LEFT JOIN
+            metric_evaluation me
+            ON pm.id = me.metric_id
+                AND me.evaluation_id = #{evaluationId}    -- 传入具体的 evaluation_id 值
+        WHERE
+            pp.dept_id = #{deptId}           -- 传入 dept_id 参数
+          AND pp.post_id = #{postId}         -- 传入 post_id 参数
+          AND pm.status = 'ENABLE'  -- 确保指标是启用状态（按需添加）
+          AND pm.is_deleted = 'N'   -- 确保指标未删除
+          AND pp.is_deleted = 'N';  -- 确保项目未删除
+    </select>
+
+    <insert id="batchInsertMetricEvaluation">
+        insert into metric_evaluation(id,evaluation_id,metric_id,score,creator) values
+        <foreach collection="list" item="item" index="index" separator=",">
+            (#{item.id},#{item.evaluationId},#{item.metricId},#{item.score},#{item.creator})
+        </foreach>
+    </insert>
+</mapper>
+

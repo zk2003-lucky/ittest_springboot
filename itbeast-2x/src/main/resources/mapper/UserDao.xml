@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.itbeast.dao.UserDao">
+
+    <resultMap type="com.itbeast.entity.User" id="BaseResultMap">
+        <result property="id" column="id" jdbcType="INTEGER"/>
+        <result property="username" column="username" jdbcType="VARCHAR"/>
+        <result property="password" column="password" jdbcType="VARCHAR"/>
+        <result property="salt" column="salt" jdbcType="VARCHAR"/>
+        <result property="realName" column="real_name" jdbcType="VARCHAR"/>
+        <result property="nickName" column="nick_name" jdbcType="VARCHAR"/>
+        <result property="avatar" column="avatar" jdbcType="VARCHAR"/>
+        <result property="gender" column="gender" jdbcType="VARCHAR"/>
+        <result property="email" column="email" jdbcType="VARCHAR"/>
+        <result property="phone" column="phone" jdbcType="VARCHAR"/>
+        <result property="deptId" column="dept_id" jdbcType="INTEGER"/>
+        <result property="postId" column="post_id" jdbcType="INTEGER"/>
+        <result property="userType" column="user_type" jdbcType="VARCHAR"/>
+        <result property="loginIp" column="login_ip" jdbcType="VARCHAR"/>
+        <result property="loginLocation" column="login_location" jdbcType="VARCHAR"/>
+        <result property="loginLastTime" column="login_last_time" jdbcType="TIMESTAMP"/>
+        <result property="loginType" column="login_type" jdbcType="VARCHAR"/>
+        <result property="registerLocation" column="register_location" jdbcType="VARCHAR"/>
+        <result property="browser" column="browser" jdbcType="VARCHAR"/>
+        <result property="browserVersion" column="browser_version" jdbcType="VARCHAR"/>
+        <result property="os" column="os" jdbcType="VARCHAR"/>
+        <result property="status" column="status" jdbcType="VARCHAR"/>
+        <result property="isDeleted" column="is_deleted" jdbcType="VARCHAR"/>
+        <result property="gmtCreate" column="gmt_create" jdbcType="TIMESTAMP"/>
+        <result property="gmtModified" column="gmt_modified" jdbcType="TIMESTAMP"/>
+        <result property="creator" column="creator" jdbcType="INTEGER"/>
+        <result property="updater" column="updater" jdbcType="INTEGER"/>
+    </resultMap>
+    <!--分页查询条件sql片段-->
+    <sql id="pageUserCondition">
+        u.is_deleted='N' and u.user_type='OA'
+        <if test="dto.deptIds!=null and dto.deptIds.size()!=0">
+            and u.dept_id in
+            <foreach collection="dto.deptIds" item="item" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="dto.username !=null and dto.username !=''">
+            and u.username like concat('%',#{dto.username},'%')
+        </if>
+        <if test="dto.status !=null and dto.status !=''">
+            and u.status=#{dto.status}
+        </if>
+        <if test="dto.startTime !=null and dto.startTime !=''">
+            and u.gmt_create &gt;= #{dto.startTime}
+        </if>
+        <if test="dto.endTime !=null and dto.endTime !=''">
+            and u.gmt_create &lt;= #{dto.endTime}
+        </if>
+
+    </sql>
+    <!--分页查询总数-->
+    <select id="getPageUserTotal" resultType="Long">
+        select count(1)
+        from user u
+        <where>
+            <include refid="pageUserCondition"></include>
+        </where>
+    </select>
+
+    <resultMap id="PageUserMap" type="UserVO">
+        <result property="id" column="id" jdbcType="INTEGER"/>
+        <result property="username" column="username" jdbcType="VARCHAR"/>
+        <result property="avatar" column="avatar" jdbcType="VARCHAR"/>
+        <result property="email" column="email" jdbcType="VARCHAR"/>
+        <result property="phone" column="phone" jdbcType="VARCHAR"/>
+        <result property="status" column="status" jdbcType="INTEGER"/>
+        <result property="deptId" column="dept_id" jdbcType="INTEGER"/>
+        <result property="gmtCreate" column="gmt_create" jdbcType="TIMESTAMP"/>
+        <result property="gmtModified" column="gmt_modified" jdbcType="TIMESTAMP"/>
+    </resultMap>
+    <!--分页记录查询-->
+    <select id="pageUser" resultMap="PageUserMap">
+        select u.id,u.avatar,u.username,u.real_name,u.nick_name,u.email,u.phone,u.status,u.dept_id,u.post_id,u.gmt_create,u.gmt_modified from user u
+        <where>
+            <include refid="pageUserCondition"></include>
+        </where>
+        limit #{offset} ,#{limit}
+    </select>
+    
+
+</mapper>
+

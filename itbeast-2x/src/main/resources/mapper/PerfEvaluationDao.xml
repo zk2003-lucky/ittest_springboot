@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.itbeast.dao.PerfEvaluationDao">
+
+    <resultMap type="com.itbeast.entity.PerfEvaluation" id="BaseResultMap">
+        <result property="id" column="id" jdbcType="INTEGER"/>
+        <result property="deptId" column="dept_id" jdbcType="VARCHAR"/>
+        <result property="deptName" column="dept_name" jdbcType="VARCHAR"/>
+        <result property="postId" column="post_id" jdbcType="VARCHAR"/>
+        <result property="postName" column="post_name" jdbcType="VARCHAR"/>
+        <result property="userId" column="user_id" jdbcType="VARCHAR"/>
+        <result property="realName" column="real_name" jdbcType="VARCHAR"/>
+        <result property="username" column="username" jdbcType="VARCHAR"/>
+        <result property="perfMonth" column="perf_month" jdbcType="VARCHAR"/>
+        <result property="score" column="score" jdbcType="INTEGER"/>
+        <result property="grade" column="grade" jdbcType="VARCHAR"/>
+        <result property="remark" column="remark" jdbcType="VARCHAR"/>
+        <result property="isDeleted" column="is_deleted" jdbcType="VARCHAR"/>
+        <result property="creator" column="creator" jdbcType="INTEGER"/>
+        <result property="gmtCreate" column="gmt_create" jdbcType="TIMESTAMP"/>
+        <result property="updater" column="updater" jdbcType="INTEGER"/>
+        <result property="gmtModified" column="gmt_modified" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <!-- XML 映射文件 -->
+
+        <select id="selectUserPerformance" resultType="com.itbeast.web.admin.model.dto.UserPerfDTO">
+            SELECT
+            perf_month AS perfMonth,
+            real_name AS userName,
+            grade
+            FROM perf_evaluation
+            WHERE user_id = #{userId}
+            AND is_deleted = 'N'
+            AND perf_month IN
+            <foreach item="month" collection="months" open="(" separator="," close=")">
+                #{month}
+            </foreach>
+            ORDER BY perf_month DESC
+        </select>
+
+    <select id="selectUserYearPerformance" resultType="com.itbeast.web.admin.model.dto.UserPerfDTO">
+        SELECT
+        perf_month AS perfMonth,
+        real_name AS userName,
+        grade
+        FROM perf_evaluation
+        WHERE user_id = #{userId}
+        AND is_deleted = 'N'
+        AND perf_month LIKE CONCAT(#{year}, '-%')  <!-- 关键修改 -->
+        ORDER BY perf_month ASC  <!-- 按1-12月顺序 -->
+    </select>
+</mapper>
+

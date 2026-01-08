@@ -1,0 +1,12 @@
+::view-transition-new(root),
+::view-transition-old(root) {
+  animation: none !important;
+  mix-blend-mode: normal;
+}
+
+::view-transition-image-pair(root) {
+  isolation: auto;
+}
+.dark::view-transition-old(root) {
+    z-index: 100;
+}

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.itbeast.dao.DictTypeDao">
+
+    <resultMap type="com.itbeast.entity.DictType" id="BaseResultMap">
+        <result property="id" column="id" jdbcType="INTEGER"/>
+        <result property="dictName" column="dict_name" jdbcType="VARCHAR"/>
+        <result property="dictCode" column="dict_code" jdbcType="VARCHAR"/>
+        <result property="status" column="status" jdbcType="VARCHAR"/>
+        <result property="remark" column="remark" jdbcType="VARCHAR"/>
+        <result property="isDeleted" column="is_deleted" jdbcType="VARCHAR"/>
+        <result property="creator" column="creator" jdbcType="INTEGER"/>
+        <result property="gmtCreate" column="gmt_create" jdbcType="TIMESTAMP"/>
+        <result property="updater" column="updater" jdbcType="INTEGER"/>
+        <result property="gmtModified" column="gmt_modified" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <!--获取所有的字典数据-->
+    <resultMap type="DictOptionVO" id="DictTypeAllMap">
+        <result property="dictCode" column="dict_code" jdbcType="VARCHAR"/>
+        <result property="dictName" column="dict_name" jdbcType="VARCHAR"/>
+        <collection property="list" ofType="com.itbeast.web.admin.model.vo.DictDataOptionVO">
+            <result property="id" column="id" jdbcType="INTEGER"/>
+            <result property="dictCode" column="dict_code" jdbcType="VARCHAR"/>
+            <result property="dictLabel" column="dict_label" jdbcType="VARCHAR"/>
+            <result property="dictValue" column="dict_value" jdbcType="VARCHAR"/>
+        </collection>
+    </resultMap>
+    <select id="getDictTypeAll" resultMap="DictTypeAllMap">
+        select dt.dict_name,dt.dict_code,dd.id,dd.dict_code,dd.dict_label ,dd.dict_value
+        from dict_type dt left join dict_data dd on dt.dict_code=dd.dict_code
+        where dt.is_deleted = 'N'
+    </select>
+
+</mapper>
+

@@ -1,0 +1,13 @@
+<component name="ArtifactManager">
+  <artifact type="exploded-war" name="itbeast-2x:Web exploded">
+    <output-path>$PROJECT_DIR$/out/artifacts/itbeast_2x_Web_exploded</output-path>
+    <root id="root">
+      <element id="javaee-facet-resources" facet="itbeast-2x/web/Web" />
+      <element id="directory" name="WEB-INF">
+        <element id="directory" name="classes">
+          <element id="module-output" name="itbeast-2x" />
+        </element>
+      </element>
+    </root>
+  </artifact>
+</component>

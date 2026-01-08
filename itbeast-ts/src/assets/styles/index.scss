@@ -1,0 +1,23 @@
+// 主题hover颜色
+$theme-hover-color: var(--el-color-primary);
+//main 背景颜色
+$theme-main-bg-color: var(--el-bg-color);
+// 主题颜色
+$theme-bg: #ffffff;
+// 边框颜色
+$theme-border-right-color: var(--el-color-info-light-8);
+// 主题选中颜色
+$theme-active-color: var(--el-color-primary);
+$sidebar-width: 210px; // 侧边栏宽度
+$sidebar-width-collapsed: 64px; // 侧边栏收缩宽度
+// 媒体查询-设备尺寸
+// notebook
+$device-notebook: 1600px;
+// ipad pro
+$device-ipad-pro: 1180px;
+// ipad
+$device-ipad: 800px;
+// ipad-竖屏
+$device-ipad-vertical: 900px;
+// mobile
+$device-phone: 500px;
